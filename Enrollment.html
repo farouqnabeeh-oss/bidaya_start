@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>طلب الإلتحاق | بداية للإستشارات والتدريب</title>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="shortcut icon"
+            href="images/b4c3764e74a01cbd2686340164356624bd9b3cd9.png"
+            type="image/x-icon">
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            padding: 20px;
+        }
+
+        .trigger-btn {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 10px 30px rgba(28, 40, 51, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .trigger-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+
+        .trigger-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 35px rgba(28, 40, 51, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .trigger-btn:hover::before {
+            opacity: 1;
+        }
+
+        .trigger-btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .trigger-btn i {
+            position: relative;
+            z-index: 2;
+            font-size: 1.3rem;
+            transition: transform 0.4s;
+        }
+
+        .trigger-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.4s ease-out;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center;
+            position: relative;
+            margin: auto;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, #1a2530 0%, #2c3e50 100%);
+            color: white;
+            padding: 30px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .popup-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .popup-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(41, 128, 185, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .popup-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .popup-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 3;
+            backdrop-filter: blur(5px);
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(90deg);
+        }
+
+        .form-container {
+            padding: 40px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .form-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .form-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .form-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        .form-container::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f3f7;
+        }
+
+        .form-header i {
+            font-size: 2rem;
+            color: #3498db;
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .form-header-text h3 {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .form-header-text p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-container {
+                padding: 25px;
+                max-height: 70vh;
+            }
+            
+            .popup-header {
+                padding: 25px 30px;
+            }
+            
+            .popup-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .form-container {
+                padding: 20px;
+                max-height: 75vh;
+            }
+            
+            .popup-header {
+                padding: 20px;
+            }
+            
+            .popup-title {
+                font-size: 1.5rem;
+            }
+            
+            .popup-subtitle {
+                font-size: 1rem;
+            }
+            
+            .close-btn {
+                width: 40px;
+                height: 40px;
+                top: 15px;
+                left: 15px;
+            }
+        }
+
+        .form-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .required::after {
+            content: "*";
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8edf2;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            transition: all 0.3s;
+            background: #fafcfd;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: #95a5a6;
+        }
+
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232c3e50' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 20px center;
+            background-size: 16px;
+            padding-right: 20px;
+        }
+
+        .file-upload-section {
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .file-upload-area {
+            border: 3px dashed #e8edf2;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafcfd;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .file-upload-area:hover {
+            border-color: #3498db;
+            background: #f0f7ff;
+        }
+
+        .file-upload-area i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .file-upload-text {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .file-types {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .agreement-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #e8edf2;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .checkbox-group input {
+            width: 22px;
+            height: 22px;
+            margin-top: 3px;
+            accent-color: #3498db;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 1.05rem;
+            color: #2c3e50;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .checkbox-group a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .checkbox-group a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.25);
+            box-sizing: border-box;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(52, 152, 219, 0.35);
+        }
+
+        .submit-btn i {
+            transition: transform 0.4s;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .popup-footer {
+            background: #f8fafc;
+            padding: 25px 40px;
+            border-top: 1px solid #e8edf2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .popup-footer {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            color: #3498db;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #27ae60;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        input[type="date"].form-input {
+            min-height: 56px;
+        }
+
+        @media (max-width: 480px) {
+            .trigger-btn {
+                padding: 16px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .submit-btn {
+                padding: 18px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .popup-container {
+                max-width: 1000px;
+            }
+        }
+
+        .popup-overlay {
+            overflow-y: auto;
+        }
+
+        .popup-container * {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+    </head>
+    <body>
+        <button class="trigger-btn" id="openPopupBtn">
+            <i class="fas fa-pen-to-square"></i>
+            <span>فتح نموذج التسجيل</span>
+        </button>
+
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-container">
+                <div class="popup-header">
+                    <button class="close-btn" id="closePopupBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <h2 class="popup-title">نموذج التسجيل الرسمي</h2>
+                    <p class="popup-subtitle">يرجى تعبئة جميع الحقول المطلوبة
+                        للتسجيل في البرنامج التدريبي</p>
+                </div>
+
+                <div class="alert success" id="successAlert">
+                    <i class="fas fa-check-circle"></i> تم إرسال طلبك بنجاح
+                    وسيتم التواصل معك خلال 24 ساعة
+                </div>
+
+                <div class="form-container">
+                    <div class="form-header">
+                        <i class="fas fa-user-tie"></i>
+                        <div class="form-header-text">
+                            <h3>المعلومات الشخصية</h3>
+                            <p>يرجى إدخال معلوماتك الشخصية بدقة</p>
+                        </div>
+                    </div>
+
+                    <form id="registrationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="courseName"
+                                    class="form-label required">اسم
+                                    الكورس</label>
+                                <input type="text" id="courseName"
+                                    class="form-input"
+                                    placeholder="أدخل اسم الكورس" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender"
+                                    class="form-label required">الجنس</label>
+                                <select id="gender" class="form-input" required>
+                                    <option value>اختر الجنس</option>
+                                    <option value="ذكر">ذكر</option>
+                                    <option value="أنثى">أنثى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fullName"
+                                    class="form-label required">الاسم
+                                    بالكامل</label>
+                                <input type="text" id="fullName"
+                                    class="form-input"
+                                    placeholder="الاسم الأول واسم العائلة"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="birthDate"
+                                    class="form-label required">تاريخ
+                                    الميلاد</label>
+                                <input type="date" id="birthDate"
+                                    class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city"
+                                    class="form-label required">المكان
+                                    بالتفصيل</label>
+                                <input type="text" id="city" class="form-input"
+                                    placeholder="أدخل عنوان السكن" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone"
+                                    class="form-label required">رقم
+                                    الجوال</label>
+                                <input type="tel" id="phone" class="form-input"
+                                    placeholder="059999999" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="whatsapp" class="form-label">رقم
+                                    الواتس آب</label>
+                                <input type="tel" id="whatsapp"
+                                    class="form-input"
+                                    placeholder="+9705999999">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email"
+                                    class="form-label required">البريد
+                                    الإلكتروني</label>
+                                <input type="email" id="email"
+                                    class="form-input"
+                                    placeholder="example@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="file-upload-section">
+                            <label class="form-label">السيرة الذاتية</label>
+                            <div class="file-upload-area" id="cvUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div class="file-upload-text">اسحب السيرة
+                                    الذاتية هنا أو انقر للرفع</div>
+                                <div class="file-types">يمكنك رفع ملف PDF, Word,
+                                    JPEG (الحد الأقصى 10MB)</div>
+                                <input type="file" id="cvFile"
+                                    accept=".pdf,.doc,.docx,.jpg,.jpeg"
+                                    style="display: none;">
+                            </div>
+                            <div id="fileName"
+                                style="text-align: center; margin-top: 15px; font-weight: 600; color: #3498db;"></div>
+                        </div>
+
+                        <div class="agreement-section">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <label for="agreeTerms">
+                                    أوافق على <a href="priv.html">سياسة
+                                        الاستخدام وشروط
+                                        الخدمة</a>
+
+                                    وأقر بأن جميع المعلومات المقدمة صحيحة وكاملة
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="submit-section">
+                            <button type="submit" class="submit-btn">
+                                <span>إرسال الطلب</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="popup-footer">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+966 55 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@company.com</span>
+                        </div>
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>بياناتك محمية وآمنة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        const openPopupBtn = document.getElementById('openPopupBtn');
+        const closePopupBtn = document.getElementById('closePopupBtn');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const cvUpload = document.getElementById('cvUpload');
+        const cvFile = document.getElementById('cvFile');
+        const fileName = document.getElementById('fileName');
+        const registrationForm = document.getElementById('registrationForm');
+        const successAlert = document.getElementById('successAlert');
+
+        openPopupBtn.addEventListener('click', () => {
+            popupOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            successAlert.style.display = 'none';
+            
+            const formContainer = document.querySelector('.form-container');
+            if (formContainer) {
+                formContainer.scrollTop = 0;
+            }
+        });
+
+        closePopupBtn.addEventListener('click', closePopup);
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) {
+                closePopup();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && popupOverlay.style.display === 'flex') {
+                closePopup();
+            }
+        });
+
+        function closePopup() {
+            popupOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        cvUpload.addEventListener('click', () => {
+            cvFile.click();
+        });
+
+        cvFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const fileSize = (file.size / (1024*1024)).toFixed(2);
+                
+                if (fileSize > 10) {
+                    alert('حجم الملف كبير جداً! الحد الأقصى هو 10MB');
+                    this.value = '';
+                    fileName.textContent = '';
+                    return;
+                }
+                
+                fileName.textContent = `✓ تم اختيار الملف: ${file.name} (${fileSize} MB)`;
+                fileName.style.color = '#27ae60';
+                
+                cvUpload.innerHTML = `
+                    <i class="fas fa-file-check" style="color:#27ae60;"></i>
+                    <div class="file-upload-text">تم رفع الملف بنجاح</div>
+                    <div class="file-types">انقر لتغيير الملف</div>
+                `;
+            }
+        });
+
+        cvUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            cvUpload.style.borderColor = '#3498db';
+            cvUpload.style.background = '#f0f7ff';
+        });
+
+        cvUpload.addEventListener('dragleave', () => {
+            cvUpload.style.borderColor = '#e8edf2';
+            cvUpload.style.background = '#fafcfd';
+        });
+
+        cvUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            cvUpload.style.borderColor = '#e8edf2';
+            cvUpload.style.background = '#fafcfd';
+            
+            if (e.dataTransfer.files.length) {
+                cvFile.files = e.dataTransfer.files;
+                const event = new Event('change', { bubbles: true });
+                cvFile.dispatchEvent(event);
+            }
+        });
+
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            if (!agreeTerms) {
+                alert('يجب الموافقة على سياسة الاستخدام وشروط الخدمة للمتابعة');
+                return;
+            }
+            
+            successAlert.style.display = 'block';
+            
+            successAlert.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            setTimeout(() => {
+                registrationForm.reset();
+                cvFile.value = '';
+                fileName.textContent = '';
+                cvUpload.innerHTML = `
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div class="file-upload-text">اسحب السيرة الذاتية هنا أو انقر للرفع</div>
+                    <div class="file-types">يمكنك رفع ملف PDF, Word, JPEG (الحد الأقصى 10MB)</div>
+                `;
+                
+                setTimeout(() => {
+                    closePopup();
+                }, 2000);
+            }, 3000);
+        });
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('countryDate').value = today;
+        
+        const minDate = new Date();
+        minDate.setFullYear(minDate.getFullYear() - 70);
+        document.getElementById('birthDate').min = minDate.toISOString().split('T')[0];
+        
+        const maxDate = new Date();
+        maxDate.setFullYear(maxDate.getFullYear() - 18);
+        document.getElementById('birthDate').max = maxDate.toISOString().split('T')[0];
+        
+        const minCountryDate = new Date();
+        minCountryDate.setFullYear(minCountryDate.getFullYear() - 100);
+        document.getElementById('countryDate').min = minCountryDate.toISOString().split('T')[0];
+        
+        function checkScreenSize() {
+            if (window.innerWidth <= 480) {
+                const formContainer = document.querySelector('.form-container');
+                if (formContainer) {
+                    formContainer.style.maxHeight = '65vh';
+                }
+            }
+        }
+        
+        window.addEventListener('load', checkScreenSize);
+        window.addEventListener('resize', checkScreenSize);
+    </script>
+    </body>
+</html>

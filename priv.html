@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>سياسة الخصوصية وشروط الخدمة | شركة بداية</title>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <style>
+        :root {
+            --primary: #2C3E50;
+            --secondary: #3498DB;
+            --accent: #E74C3C;
+            --light: #F8F9FA;
+            --dark: #1A252F;
+            --gray: #7F8C8D;
+            --success: #27AE60;
+            --border: #E9ECEF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #F5F7FA;
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل العلوي */
+        .top-nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static !important;
+                width: 100% !important;
+            }
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-link {
+            padding: 15px 20px;
+            background: var(--light);
+            border-radius: var(--radius);
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-weight: 500;
+            border-right: 4px solid transparent;
+        }
+
+        .sidebar-link:hover {
+            background: #E8F4FC;
+            border-right-color: var(--secondary);
+            transform: translateX(-5px);
+        }
+
+        .sidebar-link.active {
+            background: #E8F4FC;
+            border-right-color: var(--secondary);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* محتوى الصفحات */
+        .content {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .page-header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header h1 i {
+            color: var(--secondary);
+        }
+
+        .page-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .last-updated {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 500;
+            display: none;
+        }
+
+        .last-updated i {
+            color: var(--success);
+        }
+
+        /* أقسام المحتوى */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .section-content {
+            color: #444;
+            font-size: 1.05rem;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-content ul, .section-content ol {
+            margin: 15px 0 15px 20px;
+            padding-right: 20px;
+        }
+
+        .section-content li {
+            margin-bottom: 10px;
+            padding-right: 10px;
+        }
+
+        /* البطاقات */
+        .info-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 20px 0;
+            border-right: 4px solid var(--secondary);
+        }
+
+        .info-card-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card-title i {
+            color: var(--accent);
+        }
+
+        /* الجداول */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: #F8F9FA;
+        }
+
+        /* تنبيهات */
+        .alert {
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .alert i {
+            font-size: 1.5rem;
+            margin-top: 2px;
+        }
+
+        .alert-info {
+            background: #E8F4FC;
+            border-right: 4px solid var(--secondary);
+            color: var(--primary);
+        }
+
+        .alert-warning {
+            background: #FEF9E7;
+            border-right: 4px solid #F1C40F;
+            color: #7D6608;
+        }
+
+        .alert-success {
+            background: #EAFAF1;
+            border-right: 4px solid var(--success);
+            color: #196F3D;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .sidebar {
+                padding: 20px;
+            }
+        }
+    </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <img
+                    src="images/b4c3764e74a01cbd2686340164356624bd9b3cd9.png"
+                    alt="Bidaya Logo" />
+                <div class="menu">
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="ourWork.html">أعمالنا</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                        <li><a href="courses.html">دوراتنا</a></li>
+                    </ul>
+                </div>
+                <div class="con">
+                    <a class="form" href="Enrollment.html">طلب الالتحاق</a>
+                    <a class="en" href="#">EN</a>
+                </div>
+            </nav>
+        </header>
+
+        <div class="main-container">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>القوانين والسياسات</h2>
+                    <p>شركة بداية للاستشارات والتدريب</p>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#privacy" class="sidebar-link active"
+                        data-page="privacy">
+                        <i class="fas fa-user-shield"></i>
+                        سياسة الخصوصية
+                    </a>
+                    <a href="#collection" class="sidebar-link"
+                        data-section="collection">
+                        <i class="fas fa-database"></i>
+                        جمع البيانات
+                    </a>
+                    <a href="#usage" class="sidebar-link" data-section="usage">
+                        <i class="fas fa-cogs"></i>
+                        استخدام البيانات
+                    </a>
+                    <a href="#protection" class="sidebar-link"
+                        data-section="protection">
+                        <i class="fas fa-lock"></i>
+                        حماية البيانات
+                    </a>
+                    <a href="#terms" class="sidebar-link" data-page="terms">
+                        <i class="fas fa-gavel"></i>
+                        شروط الخدمة
+                    </a>
+                    <a href="#registration" class="sidebar-link"
+                        data-section="registration">
+                        <i class="fas fa-user-plus"></i>
+                        التسجيل والحساب
+                    </a>
+                    <a href="#courses" class="sidebar-link"
+                        data-section="courses">
+                        <i class="fas fa-graduation-cap"></i>
+                        الدورات والمدفوعات
+                    </a>
+                    <a href="#responsibilities" class="sidebar-link"
+                        data-section="responsibilities">
+                        <i class="fas fa-balance-scale"></i>
+                        المسؤوليات
+                    </a>
+                </nav>
+            </div>
+
+            <div class="content">
+                <div id="privacy-page" class="page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-shield-alt"></i> سياسة
+                            الخصوصية</h1>
+                        <p>تهدف سياسة الخصوصية هذه إلى توضيح كيفية تعامل شركة
+                            "بداية" مع البيانات الشخصية التي نجمعها من عملائنا
+                            ومستخدمي خدماتنا.</p>
+                    </div>
+
+                    <div class="last-updated">
+                        <i class="fas fa-calendar-alt"></i>
+                        آخر تحديث: ١ يناير ٢٠٢٤
+                    </div>
+
+                    <div class="section" id="collection">
+                        <h2 class="section-title"><i
+                                class="fas fa-database"></i> جمع البيانات
+                            والمعلومات</h2>
+                        <div class="section-content">
+                            <p>تجمع شركة "بداية" أنواعًا محددة من المعلومات
+                                لتقديم خدمات الاستشارات والتدريب بشكل فعال:</p>
+
+                            <div class="info-card">
+                                <h3 class="info-card-title"><i
+                                        class="fas fa-info-circle"></i>
+                                    المعلومات التي نجمعها:</h3>
+                                <ul>
+                                    <li><strong>المعلومات الشخصية:</strong>
+                                        الاسم الكامل، البريد الإلكتروني، رقم
+                                        الهاتف، العنوان، المؤهل العلمي</li>
+                                    <li><strong>المعلومات المهنية:</strong>
+                                        السيرة الذاتية، الخبرات العملية،
+                                        الشهادات العلمية والمهنية</li>
+                                    <li><strong>معلومات الدفع:</strong> بيانات
+                                        الفواتير وطرق الدفع (مع الحفاظ على سرية
+                                        بيانات البطاقات المصرفية)</li>
+                                    <li><strong>معلومات الاستخدام:</strong> سجل
+                                        حضور الدورات، التفاعل مع المنصة، التقدم
+                                        في البرامج التدريبية</li>
+                                    <li><strong>معلومات التواصل:</strong>
+                                        المراسلات عبر البريد الإلكتروني
+                                        والمكالمات واستمارات التواصل</li>
+                                </ul>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="fas fa-lightbulb"></i>
+                                <div>
+                                    <strong>ملاحظة هامة:</strong> نحن لا نجمع أي
+                                    بيانات حساسة دون موافقتك الصريحة، ويمكنك
+                                    دائمًا طلب حذف بياناتك الشخصية.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section" id="usage">
+                        <h2 class="section-title"><i class="fas fa-cogs"></i>
+                            استخدام المعلومات</h2>
+                        <div class="section-content">
+                            <p>نستخدم البيانات التي نجمعها للأغراض التالية:</p>
+
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الغرض من الاستخدام</th>
+                                        <th>التفاصيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>تقديم الخدمات</td>
+                                        <td>تسجيلك في الدورات التدريبية، إدارة
+                                            الحسابات، تقديم الاستشارات
+                                            المتخصصة</td>
+                                    </tr>
+                                    <tr>
+                                        <td>تحسين الخدمات</td>
+                                        <td>تطوير المحتوى التدريبي، تحسين تجربة
+                                            المستخدم، تخصيص البرامج
+                                            التدريبية</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الاتصال والتواصل</td>
+                                        <td>إرسال التحديثات، الرد على
+                                            الاستفسارات، إشعارات الدفع
+                                            والتجديد</td>
+                                    </tr>
+                                    <tr>
+                                        <td>التحليلات والأبحاث</td>
+                                        <td>تحليل اتجاهات التدريب، تطوير برامج
+                                            جديدة، إجراء دراسات السوق</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الالتزام القانوني</td>
+                                        <td>الامتثال للقوانين واللوائح المحلية
+                                            والدولية المتعلقة بالتدريب
+                                            والاستشارات</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="section" id="protection">
+                        <h2 class="section-title"><i class="fas fa-lock"></i>
+                            حماية البيانات</h2>
+                        <div class="section-content">
+                            <p>نلتزم في شركة "بداية" بحماية بيانات عملائنا
+                                باستخدام أعلى معايير الأمان:</p>
+
+                            <div class="info-card">
+                                <h3 class="info-card-title"><i
+                                        class="fas fa-shield-alt"></i> إجراءات
+                                    الحماية المتخذة:</h3>
+                                <ul>
+                                    <li><strong>التشفير:</strong> جميع البيانات
+                                        المنقولة مخزنة باستخدام تقنيات تشفير
+                                        متقدمة (SSL/TLS)</li>
+                                    <li><strong>الوصول المقيد:</strong> فقط
+                                        الموظفون المصرح لهم يمكنهم الوصول إلى
+                                        البيانات الشخصية</li>
+                                    <li><strong>النسخ الاحتياطي:</strong> احتفاظ
+                                        بنسخ احتياطية آمنة للبيانات بانتظام</li>
+                                    <li><strong>التدقيق الأمني:</strong> مراجعات
+                                        دورية لأنظمة الحماية واكتشاف
+                                        الثغرات</li>
+                                    <li><strong>التدريب:</strong> تدريب موظفينا
+                                        على أفضل ممارسات حماية البيانات
+                                        والخصوصية</li>
+                                </ul>
+                            </div>
+
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <strong>تنويه:</strong> على الرغم من بذلنا
+                                    كل الجهود لحماية بياناتك، لا يمكن ضمان أمان
+                                    كامل لأي طريقة نقل عبر الإنترنت. نوصي بعدم
+                                    مشاركة معلومات حساسة عبر قنوات غير آمنة.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2 class="section-title"><i
+                                class="fas fa-user-cog"></i> حقوق المستخدم</h2>
+                        <div class="section-content">
+                            <p>بموجب هذه السياسة، يحق لك كعميل في شركة
+                                "بداية":</p>
+
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>حقوقك تشمل:</strong> الوصول إلى
+                                    بياناتك، تصحيح المعلومات غير الدقيقة، طلب
+                                    حذف بياناتك، الاعتراض على معالجة بياناتك،
+                                    نقل بياناتك، سحب الموافقة في أي وقت.
+                                </div>
+                            </div>
+
+                            <p>للمطالبة بأي من هذه الحقوق، يرجى التواصل مع فريق
+                                حماية البيانات عبر البريد الإلكتروني:
+                                <strong>privacy@bedaya.com</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="terms-page" class="page" style="display: none;">
+                    <div class="page-header">
+                        <h1><i class="fas fa-file-contract"></i> شروط
+                            الخدمة</h1>
+                        <p>تحكم هذه الشروط استخدامك لخدمات شركة "بداية"
+                            للاستشارات والتدريب. يرجى قراءتها بعناية قبل استخدام
+                            خدماتنا.</p>
+                    </div>
+
+                    <div class="last-updated">
+                        <i class="fas fa-calendar-alt"></i>
+                        آخر تحديث: ١ يناير ٢٠٢٤
+                    </div>
+
+                    <div class="section" id="registration">
+                        <h2 class="section-title"><i
+                                class="fas fa-user-plus"></i> التسجيل وإنشاء
+                            الحساب</h2>
+                        <div class="section-content">
+                            <p>للاستفادة من خدماتنا، يجب عليك إنشاء حساب شخصي
+                                وتقديم معلومات دقيقة وكاملة:</p>
+
+                            <div class="info-card">
+                                <h3 class="info-card-title"><i
+                                        class="fas fa-clipboard-check"></i> شروط
+                                    إنشاء الحساب:</h3>
+                                <ol>
+                                    <li>يجب أن تكون بالغًا (18 عامًا أو أكثر) أو
+                                        أن تحصل على موافقة ولي الأمر إذا كنت
+                                        قاصرًا</li>
+                                    <li>تقديم معلومات شخصية ومهنية صحيحة
+                                        وكاملة</li>
+                                    <li>استخدام عنوان بريد إلكتروني حقيقي
+                                        ومتاح</li>
+                                    <li>الحفاظ على سرية بيانات الدخول وعدم
+                                        مشاركتها مع الآخرين</li>
+                                    <li>الإبلاغ الفوري عن أي استخدام غير مصرح
+                                        لحسابك</li>
+                                </ol>
+                            </div>
+
+                            <p>تحتفظ شركة "بداية" بالحق في تعليق أو إلغاء أي
+                                حساب في حالة اكتشاف معلومات مزيفة أو انتهاك لهذه
+                                الشروط.</p>
+                        </div>
+                    </div>
+
+                    <div class="section" id="courses">
+                        <h2 class="section-title"><i
+                                class="fas fa-graduation-cap"></i> الدورات
+                            والمدفوعات</h2>
+                        <div class="section-content">
+                            <p>تخضع جميع الدورات والاستشارات التي تقدمها شركة
+                                "بداية" للشروط التالية:</p>
+
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>البند</th>
+                                        <th>الشروط والأحكام</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>الرسوم والمدفوعات</td>
+                                        <td>يجب سداد الرسوم كاملة قبل بدء الدورة
+                                            ما لم يتم الاتفاق على خطة دفع
+                                            مختلفة</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الإلغاء والاسترداد</td>
+                                        <td>يمكن إلغاء التسجيل واسترداد 80% من
+                                            الرسوم قبل 7 أيام من بدء الدورة،
+                                            و50% قبل 3 أيام</td>
+                                    </tr>
+                                    <tr>
+                                        <td>المادة العلمية</td>
+                                        <td>جميع الحقوق محفوظة لشركة "بداية". لا
+                                            يسمح بنشر أو توزيع المواد
+                                            التدريبية</td>
+                                    </tr>
+                                    <tr>
+                                        <td>جدولة الدورات</td>
+                                        <td>تحتفظ الشركة بالحق في تغيير مواعيد
+                                            الدورات مع إشعار مسبق بمدة لا تقل عن
+                                            72 ساعة</td>
+                                    </tr>
+                                    <tr>
+                                        <td>شهادات الإتمام</td>
+                                        <td>تصدر الشهادات للمشاركين الذين أكملوا
+                                            80% على الأقل من متطلبات الدورة</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="alert alert-info">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>
+                                    <strong>ملاحظة حول الدفع:</strong> جميع
+                                    المعاملات المالية تتم عبر بوابات دفع آمنة
+                                    معتمدة. نحن لا نخزن أي بيانات بطاقات ائتمان
+                                    على خوادمنا.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section" id="responsibilities">
+                        <h2 class="section-title"><i
+                                class="fas fa-balance-scale"></i> المسؤوليات
+                            والالتزامات</h2>
+                        <div class="section-content">
+                            <p>يتحمل كل من الشركة والمستخدم مسؤوليات محددة لضمان
+                                استمرارية الخدمة وجودتها:</p>
+
+                            <div class="info-card">
+                                <h3 class="info-card-title"><i
+                                        class="fas fa-building"></i> مسؤوليات
+                                    شركة "بداية":</h3>
+                                <ul>
+                                    <li>توفير محتوى تدريبي عالي الجودة
+                                        وحديث</li>
+                                    <li>تأمين بيئة تعليمية آمنة ومحترمة
+                                        للمشاركين</li>
+                                    <li>الرد على استفسارات العملاء في غضون 24-48
+                                        ساعة عمل</li>
+                                    <li>الحفاظ على سرية المعلومات المهنية
+                                        والعملية للعملاء</li>
+                                    <li>توفير شهادات معتمدة عند استكمال متطلبات
+                                        الدورات</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-card">
+                                <h3 class="info-card-title"><i
+                                        class="fas fa-users"></i> مسؤوليات
+                                    المستخدم:</h3>
+                                <ul>
+                                    <li>الالتزام بآداب الحوار والاحترام في جميع
+                                        التفاعلات</li>
+                                    <li>عدم مشاركة مواد الدورة مع غير
+                                        المسجلين</li>
+                                    <li>الالتزام بمواعيد الجلسات والأنشطة
+                                        التدريبية</li>
+                                    <li>تقديم ملاحظات بناءة لتحسين الخدمات</li>
+                                    <li>احترام حقوق الملكية الفكرية للمحتوى
+                                        التدريبي</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-ban"></i>
+                            المحظورات والعقوبات</h2>
+                        <div class="section-content">
+                            <p>يحظر على المستخدمين القيام بأي من الأمور
+                                التالية:</p>
+
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div>
+                                    <ul>
+                                        <li>انتحال شخصية أخرى أو تقديم معلومات
+                                            مزيفة</li>
+                                        <li>اختراق الأنظمة أو محاولة الوصول غير
+                                            المصرح به</li>
+                                        <li>نشر محتوى مسيء أو غير لائق أو يتعارض
+                                            مع القيم العربية والإسلامية</li>
+                                        <li>استخدام المنصة لأغراض تجارية غير
+                                            مصرح بها</li>
+                                        <li>نسخ أو توزيع أو تعديل المحتوى
+                                            التدريبي دون إذن</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p>في حالة انتهاك أي من هذه المحظورات، تحتفظ شركة
+                                "بداية" بالحق في تعليق الخدمة فورًا ودون إنذار،
+                                مع الاحتفاظ بالحق في اتخاذ الإجراءات القانونية
+                                المناسبة.</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2 class="section-title"><i
+                                class="fas fa-handshake"></i> حل النزاعات</h2>
+                        <div class="section-content">
+                            <p>تسعى شركة "بداية" لحل أي نزاعات مع عملائها ودياً.
+                                في حالة عدم التوصل لحل، يتم اللجوء للطرق
+                                التالية:</p>
+
+                            <ol>
+                                <li>التفاوض المباشر بين الطرفين</li>
+                                <li>الوساطة من خلال جهة محايدة معتمدة</li>
+                                <li>التحكيم وفقًا لنظام التحكيم السعودي</li>
+                                <li>المحاكم المختصة في المملكة العربية
+                                    السعودية</li>
+                            </ol>
+
+                            <p>تطبق هذه الشروط قوانين المملكة العربية السعودية،
+                                وتعتبر مدينة الرياض هي المقر الرسمي لأي إجراءات
+                                قانونية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-column about-column">
+                    <img src="images/logo.png" alt="شعار الشركة"
+                        class="footer-logo" />
+                    <p class="footer-description">
+                        كن حيث يتجه العالم وأحصل على نتائج رائعة لعلامتك
+                        التجارية. نحن كأفضل
+                        شركة تسويق إلكتروني، نساعد الشركات عبر الإنترنت على
+                        المنافسة والنمو
+                        من خلال حلول التسويق الرقمي.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column links-column">
+                    <h3 class="footer-title">إجتماعيات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">إنستقرام</a></li>
+                        <li><a href="#">تويتر</a></li>
+                        <li><a href="#">فيس بوك</a></li>
+                        <li><a href="#">لينكد إن</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column links-column">
+                    <h3 class="footer-title">دوراتنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">التسويق الرقمي</a></li>
+                        <li><a href="#">إدارة المشاريع</a></li>
+                        <li><a href="#">التطوير الشخصي</a></li>
+                        <li><a href="#">ريادة الأعمال</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column links-column">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 جميع الحقوق محفوظة لـ بداية للإستشارات
+                    والتدريب</p>
+            </div>
+        </footer>
+        <script src="main.js"></script>
+    </body>
+</html>
